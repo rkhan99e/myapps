@@ -1,0 +1,31 @@
+# app-AP0001.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: application1
+  namespace: default
+  labels:
+    app: AP0001
+    department: FIS
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: AP0001
+      department: FIS
+  template:
+    metadata:
+      labels:
+        app: AP0001
+        department: FIS
+    spec:
+      containers:
+        - name: application1
+          image: nginx:alpine
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "16Mi"
+            limits:
+              cpu: "50m"
+              memory: "32Mi"
